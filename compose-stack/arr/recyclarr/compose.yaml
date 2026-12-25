@@ -2,7 +2,7 @@ services:
   recyclarr:
     # Connection via default bridge network
     container_name: recyclarr
-    image: ghcr.io/recyclarr/recyclarr
+    image: ghcr.io/recyclarr/recyclarr:8
     user: $PUID:$PGID
     volumes:
       # Docker creates folders as root which is really annoying
