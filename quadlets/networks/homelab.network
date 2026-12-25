@@ -1,0 +1,6 @@
+[Unit]
+Description=Shared network for homelab containers
+
+[Network]
+NetworkName=homelab
+Driver=bridge

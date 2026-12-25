@@ -1,0 +1,8 @@
+[Unit]
+Description=Randomize file names on the file server
+
+[Service]
+Type=oneshot
+# Update these paths if the repo moves (%h is your home folder)
+ExecStart=%h/homelab/scripts/rename.sh /file-server/Pictures
+ExecStart=%h/homelab/scripts/rename.sh /file-server/Videos

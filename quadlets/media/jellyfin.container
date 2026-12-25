@@ -1,0 +1,34 @@
+[Unit]
+Description=Jellyfin media server
+
+[Container]
+Image=docker.io/jellyfin/jellyfin:latest
+ContainerName=jellyfin
+AutoUpdate=registry
+Timezone=local
+
+Network=homelab.network
+PublishPort=8096:8096
+
+# Runs as root inside the container, which rootless Podman maps to your own user
+Volume=%h/appdata/jellyfin:/config
+Volume=/media-server/media:/media-server/media
+Volume=jellyfin-cache:/cache
+
+# Transcode to RAM. Go to Dashboard -> Playback -> Transcoding and set the transcode path to /data/transcode
+Tmpfs=/data/transcode
+
+# Hardware transcoding: keep-groups passes through your user's render group
+# Since this is running as rootless, the container's root user only maps to the user pid and gid, meaning that if the user has access to the device because it belongs to the render group, the container's root wont have access to it.
+AddDevice=/dev/dri
+PodmanArgs=--group-add=keep-groups
+
+[Service]
+# Podman doesn't create missing bind mount directories
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/jellyfin
+Restart=always
+# Leave time for the first image pull
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

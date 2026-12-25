@@ -1,7 +1,0 @@
-include:
-  - glance/compose.yaml
-  - jellyfin/compose.yaml
-  - seerr/compose.yaml
-  - filebrowser/compose.yaml
-  # - foundry/compose.yaml
-  - stirlingpdf/compose.yaml

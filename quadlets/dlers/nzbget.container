@@ -1,0 +1,23 @@
+[Unit]
+Description=NZB downloader
+
+[Container]
+Image=lscr.io/linuxserver/nzbget:latest
+ContainerName=nzbget
+AutoUpdate=registry
+Timezone=local
+UserNS=keep-id
+
+Network=homelab.network
+PublishPort=6789:6789
+
+Volume=%h/appdata/nzbget:/config
+Volume=/media-server/usenet:/media-server/usenet
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/nzbget
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

@@ -1,5 +1,0 @@
-homelab:
-  hosts:
-    node01:
-      ansible_host: 192.168.1.3
-      ansible_become: true

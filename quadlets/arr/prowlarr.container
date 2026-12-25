@@ -1,0 +1,25 @@
+[Unit]
+Description=Prowlarr indexer manager
+
+[Container]
+# https://docs.linuxserver.io/misc/non-root/
+Image=lscr.io/linuxserver/prowlarr:latest
+ContainerName=prowlarr
+AutoUpdate=registry
+Timezone=local
+#  https://docs.linuxserver.io/images/docker-prowlarr/#non-root-operation
+UserNS=keep-id
+
+Network=homelab.network
+PublishPort=9696:9696
+
+Volume=%h/appdata/prowlarr:/config
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/prowlarr
+Restart=always
+# Give some time to pull the image in case it needs it
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

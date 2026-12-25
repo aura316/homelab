@@ -1,3 +1,0 @@
-include:
-  - nzbget/compose.yaml
-  - qbittorrent/compose.yaml

@@ -1,0 +1,25 @@
+[Unit]
+Description=Recyclarr TRaSH Guides sync
+
+[Container]
+Image=ghcr.io/recyclarr/recyclarr:9
+ContainerName=recyclarr
+AutoUpdate=registry
+Timezone=local
+UserNS=keep-id
+
+Network=homelab.network
+
+# Env file needs RECYCLARR_API_KEY (https://recyclarr.dev/guide/installation/docker/#api-key), SONARR_API_KEY and RADARR_API_KEY
+EnvironmentFile=%h/appdata/recyclarr/recyclarr.env
+
+Volume=%h/appdata/recyclarr:/config
+Volume=./recyclarr:/config/configs:ro
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/recyclarr/configs
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

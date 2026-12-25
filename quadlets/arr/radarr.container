@@ -1,0 +1,26 @@
+[Unit]
+Description=Radarr movie manager
+
+[Container]
+# https://docs.linuxserver.io/images/docker-radarr/#non-root-operation
+Image=lscr.io/linuxserver/radarr:latest
+ContainerName=radarr
+AutoUpdate=registry
+Timezone=local
+UserNS=keep-id
+
+Network=homelab.network
+PublishPort=7878:7878
+
+Volume=%h/appdata/radarr:/config
+# Use single common volume for hard-links and instant moves (read common pitfalls on radarr's download page)
+Volume=/media-server:/media-server
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/radarr
+Restart=always
+# Give some time to pull the image in case it needs it
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

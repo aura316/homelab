@@ -1,0 +1,26 @@
+[Unit]
+Description=Sonarr TV manager
+
+[Container]
+# https://docs.linuxserver.io/images/docker-sonarr/#non-root-operation
+Image=lscr.io/linuxserver/sonarr:latest
+ContainerName=sonarr
+AutoUpdate=registry
+Timezone=local
+UserNS=keep-id
+
+Network=homelab.network
+PublishPort=8989:8989
+
+Volume=%h/appdata/sonarr:/config
+# Use single common volume for hard-links and instant moves (read common pitfalls on sonarr's download page)
+Volume=/media-server:/media-server
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/sonarr
+Restart=always
+# Give some time to pull the image in case it needs it
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
