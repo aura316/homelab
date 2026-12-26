@@ -7,16 +7,24 @@ sonarr:
     base_url: http://sonarr:8989
     api_key: !env_var SONARR_API_KEY
 
+    # Sonarr v4 only has one set of size limits for all profiles. The anime ones have
+    # lower minimums, the normal ones reject good but small anime releases.
     quality_definition:
-      type: series
+      type: anime
 
+    # The quality_definition on each profile needs Sonarr v5. Until then it's ignored with
+    # a warning on every sync, and the one above is used instead.
     quality_profiles:
       - trash_id: 72dae194fc92bf828f32cde7744e51a1 # WEB-1080p
         reset_unmatched_scores:
           enabled: true
+        quality_definition:
+          type: series
       - trash_id: 20e0fc959f1f1704bed501f23bdae76f # [Anime] Remux-1080p
         reset_unmatched_scores:
           enabled: true
+        quality_definition:
+          type: anime
 
     custom_formats:
       - trash_ids:
@@ -30,8 +38,9 @@ radarr:
     base_url: http://radarr:7878
     api_key: !env_var RADARR_API_KEY
 
+    # Same as Sonarr, but Radarr has no per profile limits at all
     quality_definition:
-      type: movie
+      type: anime
 
     quality_profiles:
       - trash_id: d1d67249d3890e49bc12e275d989a7e9 # HD Bluray + WEB

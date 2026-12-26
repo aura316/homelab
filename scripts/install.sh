@@ -7,13 +7,23 @@ LAN=192.168.1.0/24
 sudo apt-get update
 sudo apt-get install -y podman ufw unattended-upgrades
 
+# We need to do this
+sudo dpkg-reconfigure unattended-upgrades
+
 # GPU access for Jellyfin
 sudo usermod -aG render "$USER"
 
 # Start containers at boot, without logging in
 sudo loginctl enable-linger "$USER"
 
-# Automatic container updates (AutoUpdate=registry)
+# By default, rootless quadlets wait at boot until network-online.target is active. 
+# At least on debian nothing brings up this service, so the containers stall for the default systemd timeout.
+# So I just bring this unit up when multi-user is active (kinda hacky), but this could make containers start when there's no network.
+# So ifupdown-wait-online makes the network-online wait until there is actually network.
+sudo systemctl enable ifupdown-wait-online.service
+sudo systemctl add-wants multi-user.target network-online.target
+
+# Automatic container updates
 systemctl --user enable podman-auto-update.timer
 
 # Link quadlets to their folder

@@ -21,7 +21,7 @@ Tmpfs=/data/transcode
 # Hardware transcoding: keep-groups passes through your user's render group
 # Since this is running as rootless, the container's root user only maps to the user pid and gid, meaning that if the user has access to the device because it belongs to the render group, the container's root wont have access to it.
 AddDevice=/dev/dri
-PodmanArgs=--group-add=keep-groups
+GroupAdd=keep-groups
 
 [Service]
 # Podman doesn't create missing bind mount directories
