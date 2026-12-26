@@ -7,7 +7,7 @@ LAN=192.168.1.0/24
 sudo apt-get update
 sudo apt-get install -y podman ufw unattended-upgrades
 
-# We need to do this
+# Enable automatic updates
 sudo dpkg-reconfigure unattended-upgrades
 
 # GPU access for Jellyfin

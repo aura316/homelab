@@ -1,0 +1,22 @@
+[Unit]
+Description=Small web file browser
+
+[Container]
+Image=docker.io/sigoden/dufs:latest
+ContainerName=dufs
+Timezone=local
+
+Network=homelab.network
+Volume=/file-server:/data
+Volume=./dufs:/assets:ro
+
+PublishPort=5000:5000
+
+Exec=/data --assets /assets --allow-search --allow-archive --allow-upload
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

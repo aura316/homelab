@@ -1,0 +1,78 @@
+/* Change dark colours, default is ugly */
+:root {
+  color-scheme: dark;
+  --bg-primary: #1b1d21;
+  --bg-secondary: #25282d;
+  --bg-tertiary: #25282d;
+  --bg-hover: #2f333a;
+  --text-primary: #e4e6ea;
+  --text-secondary: #9aa1ab;
+  --text-tertiary: #9aa1ab;
+  --text-accent: #6cb0f5;
+  --svg-primary: #e4e6ea;
+  --svg-secondary: #7d8590;
+  --svg-tertiary: #9aa1ab;
+  --border-primary: #3a3f47;
+  --border-secondary: #3a3f47;
+}
+
+/* Grid instead of a table */
+.paths-table {
+  display: block;
+}
+
+.paths-table thead {
+  display: none;
+}
+
+.paths-table tbody {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.paths-table tr {
+  display: flex;
+  flex-direction: column;
+  padding: 8px;
+  background: var(--bg-secondary);
+}
+
+.paths-table tr td[class] {
+  padding: 0;
+  text-align: left;
+}
+
+.paths-table .path a {
+  min-width: 0;
+  max-width: fit-content;
+}
+
+.paths-table .cell-icon > * {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+
+/* Small enough for the date to fit in a tile */
+.paths-table .cell-mtime,
+.paths-table .cell-size {
+  font-size: 12px;
+}
+
+/* Larger gap between stuff */
+.toolbox {
+  gap: 10px;
+}
+
+/* less ugly fuckin bar*/
+.searchbar {
+  margin: 0;
+  border-radius: 4px;
+}
+
