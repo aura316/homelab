@@ -1,0 +1,14 @@
+{
+	auto_https disable_redirects
+}
+
+public.auraden.xyz {
+	tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+
+	root /srv
+	file_server
+}

@@ -1,11 +1,11 @@
 #!/bin/sh
 set -e
 
-REPO=$(cd "$(dirname "$0")/.." && pwd)
+REPO=$(cd "$(dirname "$0")" && pwd)
 LAN=192.168.1.0/24
 
 sudo apt-get update
-sudo apt-get install -y podman ufw unattended-upgrades
+sudo apt-get install -y podman ufw unattended-upgrades ffmpeg
 
 # Enable automatic updates
 sudo dpkg-reconfigure unattended-upgrades
@@ -34,6 +34,7 @@ ln -sfnT "$REPO/quadlets" ~/.config/containers/systemd
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw allow from "$LAN" comment LAN
+sudo ufw allow 8443/tcp comment 'Caddy public files' # Required for public caddy clips
 sudo ufw --force enable
 sudo ufw status verbose
 
