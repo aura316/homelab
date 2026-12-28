@@ -1,0 +1,7 @@
+[Unit]
+Description=Send a container and system status report via ntfy
+After=default.target
+
+[Service]
+Type=oneshot
+ExecStart=%h/homelab/scripts/status.sh

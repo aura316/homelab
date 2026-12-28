@@ -5,7 +5,7 @@ REPO=$(cd "$(dirname "$0")" && pwd)
 LAN=192.168.1.0/24
 
 sudo apt-get update
-sudo apt-get install -y podman ufw unattended-upgrades ffmpeg
+sudo apt-get install -y podman ufw unattended-upgrades ffmpeg lm-sensors
 
 # Enable automatic updates
 sudo dpkg-reconfigure unattended-upgrades

@@ -1,0 +1,9 @@
+[Unit]
+Description=Send the status report at boot and every morning
+
+[Timer]
+OnBootSec=1min
+OnCalendar=*-*-* 09:00:00
+
+[Install]
+WantedBy=timers.target
