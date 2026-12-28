@@ -10,5 +10,8 @@ public.auraden.xyz {
 	}
 
 	root /srv
-	file_server
+	file_server {
+		browse
+		hide /srv/upload
+	}
 }

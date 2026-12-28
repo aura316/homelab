@@ -2,7 +2,7 @@
 # This is to be used with the systemd unit
 
 rand_id() {
-    tr -dc 'a-z0-9' </dev/urandom | head -c 7
+    tr -dc 'a-z0-9' < /dev/urandom | head -c 7
 }
 
 rename_file() {
@@ -37,7 +37,7 @@ rename_dir_files() {
 
 walk_dir() {
     # sanitize trailing /
-    root=$(echo $1 | sed 's/\/$//')
+    root=$(echo "$1" | sed 's/\/$//')
     rename_dir_files "$root"
 
     for dir in "$root"/*; do

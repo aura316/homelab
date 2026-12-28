@@ -1,0 +1,20 @@
+[Unit]
+Description=Notification service
+
+[Container]
+Image=docker.io/binwiederhier/ntfy:latest
+ContainerName=ntfy
+AutoUpdate=registry
+Timezone=local
+
+Network=homelab.network
+PublishPort=6767:80
+
+Exec=serve
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
