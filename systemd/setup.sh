@@ -3,6 +3,5 @@ set -e
 
 DIR=$(cd "$(dirname "$0")" && pwd)
 
-systemctl --user link "$DIR/rename.service" "$DIR/rename.timer"
-systemctl --user enable --now rename.timer
-systemctl --user list-timers rename.timer
+systemctl --user link "$DIR"/*.service "$DIR"/*.timer "$DIR"/*.path
+systemctl --user enable --now rename.timer compress.path

@@ -1,0 +1,9 @@
+[Unit]
+Description=Watch the upload folder
+
+[Path]
+PathChanged=/file-server/public/upload
+MakeDirectory=true
+
+[Install]
+WantedBy=default.target

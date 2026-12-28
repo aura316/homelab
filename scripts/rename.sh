@@ -1,4 +1,5 @@
 #!/bin/env sh
+# This is to be used with the systemd unit
 
 rand_id() {
     tr -dc 'a-z0-9' </dev/urandom | head -c 7
@@ -28,7 +29,7 @@ rename_file() {
 rename_dir_files() {
     dir=$1
     for file in "$dir"/*; do
-        if [ -f "$file" ]; then 
+        if [ -f "$file" ]; then
             rename_file "$file"
         fi
     done
@@ -51,4 +52,3 @@ if [ $# -ne 1 ]; then
 else
     walk_dir "$1"
 fi
-

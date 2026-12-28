@@ -1,0 +1,10 @@
+[Unit]
+Description=Compress and rename uploads to the public folder
+# Disable rate limiting since many changes can occur at once
+StartLimitIntervalSec=0
+
+[Service]
+Type=oneshot
+ExecStart=%h/homelab/scripts/compress.sh ${TRIGGER_PATH}
+# Make this a lower prio for scheduling
+Nice=15
