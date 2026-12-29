@@ -35,20 +35,26 @@ notify_failure() {
         "$1 has been moved to the failure zone..." \
         || true
 }
-# Prints one file, or nothing when the folder is empty
+
+find_upload() {
+    find "$UPLOAD_DIR" -maxdepth 1 -type f ! -name '.*' "$@" -print -quit
+}
+
 get_file_to_upload() {
-    find "$UPLOAD_DIR" -maxdepth 1 -type f ! -name '.*' -print -quit
+    while [ -n "$(find_upload)" ]; do
+        ready=$(find_upload ! -newerct "3 seconds ago")
+        if [ -n "$ready" ]; then
+            echo "$ready"
+            return
+        fi
+        sleep 1
+    done
 }
 
 # Every pass has to move or delete the file, otherwise this loops forever
 while file=$(get_file_to_upload) && [ -n "$file" ]; do
     new_name=$OUTPUT_DIR/$(rand_id)
     file_ext=${file##*.}
-
-    # This script triggers when the directory changes, meaning a file can be mid copy for it to trigger.
-    # That leads to ffmpeg trying to open an unfinished file and breaking, so we wait 15 seconds before processing to try and avoid it.
-    # This could lead to issues with mkv files because ffmpeg may not report errors on unfinished files there (due to them being chunked)
-    sleep 10
 
     case "$file" in
         *.mp4 | *.mov | *.mkv | *.webm)

@@ -1,13 +1,12 @@
 #!/bin/env sh
 # This is to be used with the systemd unit
 
-QUADLETS=$(cd "$(dirname "$0")/../quadlets" && pwd)
+CONTAINERS=$(find ~/homelab/quadlets -name '*.container' -exec basename -s .container {} + | sort)
 NTFY_URL=http://localhost/status
 
 containers() {
-    for file in "$QUADLETS"/*/*.container; do
-        name=$(basename "$file" .container)
-        echo "$name: $(systemctl --user is-active "$name")"
+    for container in $CONTAINERS; do
+        echo "$container: $(systemctl --user is-active "$container")"
     done
 }
 
