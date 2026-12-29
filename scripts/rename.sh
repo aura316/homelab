@@ -15,7 +15,7 @@ rename_file() {
     esac
 
     dir="$(dirname "$file")"
-    ext="${base##*.}"
+    ext="${base#*.}"
 
     rand="$(rand_id)"
     newname="${prefix}${rand}.${ext}"
