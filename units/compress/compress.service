@@ -5,6 +5,6 @@ StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
-ExecStart=%h/homelab/scripts/compress.sh ${TRIGGER_PATH}
+ExecStart=%h/homelab/units/compress/compress.sh ${TRIGGER_PATH}
 # Make this a lower prio for scheduling
 Nice=15

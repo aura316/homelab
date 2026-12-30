@@ -1,0 +1,8 @@
+[Unit]
+Description=Randomize file names on the file server
+
+[Service]
+Type=oneshot
+ExecStart=%h/homelab/units/rename/rename.sh /file-server/private/Pictures
+ExecStart=%h/homelab/units/rename/rename.sh /file-server/private/Videos
+ExecStart=%h/homelab/units/rename/rename.sh /file-server/private/Vault

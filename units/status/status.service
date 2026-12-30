@@ -4,4 +4,4 @@ After=default.target
 
 [Service]
 Type=oneshot
-ExecStart=%h/homelab/scripts/status.sh
+ExecStart=%h/homelab/units/status/status.sh

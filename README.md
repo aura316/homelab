@@ -16,7 +16,7 @@ Notify publishes stuff to the following topics:
 - uploads: For stuff that's been uploaded to the public folder (easy way to get clickable links for stuff)
 
 ## Notes
-- Scripts have the repo path hardcoded which is annoying, so if you want to not have the repo be in ~/homelab, change the paths there.
+- Scripts and systemd units have the repo path hardcoded which is annoying, so if you want to not have the repo be in ~/homelab, change the paths there.
 
 ## Backups
 Backups are done via restic + rclone to a GDrive account. This needs some setup:

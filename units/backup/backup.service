@@ -3,4 +3,4 @@ Description=Back up the file server and appdata to Google Drive
 
 [Service]
 Type=oneshot
-ExecStart=%h/homelab/scripts/backup.sh
+ExecStart=%h/homelab/units/backup/backup.sh
