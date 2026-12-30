@@ -1,0 +1,22 @@
+{
+	auto_https disable_redirects
+}
+
+public.auraden.xyz {
+    # This is some wizardry I don't understand very well, copied it over from here: https://github.com/eriksjolund/podman-caddy-socket-activation/tree/main#support-for-socket-activation-in-caddy
+    # I allowed the demon Claude to produce this...
+    bind fd/3 {
+        protocols h1 h2
+    }
+
+    tls {
+		issuer acme {
+			disable_http_challenge
+		}
+	}
+
+    reverse_proxy anubis:8923 {
+        header_up X-Real-IP {remote_host}
+        header_up X-Http-Version {http.request.proto}
+    }
+}

@@ -1,0 +1,16 @@
+bots:
+  - import: (data)/meta/default-config.yaml
+  - name: clips
+    path_regex: \.mp4$
+    action: ALLOW
+
+thresholds:
+  - name: normal
+    expression: weight <= 0
+    action: ALLOW
+  - name: browsers
+    expression: weight > 0
+    action: CHALLENGE
+    challenge:
+      algorithm: fast
+      difficulty: 6

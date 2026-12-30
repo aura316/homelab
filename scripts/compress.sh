@@ -10,7 +10,7 @@ OUTPUT_DIR=/file-server/public
 PUBLIC_URL=https://public.auraden.xyz
 NTFY_URL=http://localhost/uploads
 # Encoding on h264 because thats what the GPU encodes
-FFMPEG_FLAGS="-v error -xerror -vaapi_device /dev/dri/renderD128 -vf format=nv12,hwupload -c:v h264_vaapi -qp 38 -movflags +faststart"
+FFMPEG_FLAGS="-v error -xerror -vaapi_device /dev/dri/renderD128 -vf format=nv12,hwupload -c:v h264_vaapi -qp 32 -movflags +faststart"
 
 rand_id() {
     tr -dc 'a-z0-9' < /dev/urandom | head -c 7

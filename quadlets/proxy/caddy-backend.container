@@ -1,0 +1,21 @@
+[Unit]
+Description=Routes traffic after Anubis
+
+[Container]
+Image=docker.io/library/caddy:2
+ContainerName=caddy-backend
+AutoUpdate=registry
+Timezone=local
+
+Network=proxy.network
+
+Volume=/file-server/public:/srv:ro
+Volume=./caddy/caddyfile-backend:/etc/caddy/Caddyfile:ro
+# Doesnt need certificates here
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

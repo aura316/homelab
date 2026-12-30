@@ -1,0 +1,6 @@
+[Unit]
+Description=Shared network for proxies
+
+[Network]
+NetworkName=proxy
+Driver=bridge

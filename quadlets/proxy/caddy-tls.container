@@ -1,0 +1,25 @@
+[Unit]
+Description=Passes traffic to Anubis
+# For each socket unit, a matching service unit must exist: https://www.freedesktop.org/software/systemd/man/latest/systemd.socket.html
+Requires=caddy-tls.socket
+After=caddy-tls.socket
+
+[Container]
+Image=docker.io/library/caddy:2
+ContainerName=caddy-tls
+AutoUpdate=registry
+Timezone=local
+
+Network=proxy.network
+
+Volume=./caddy/caddyfile-tls:/etc/caddy/Caddyfile:ro
+# Caching certificates to avoid spamming Let's Encrypt
+Volume=%h/appdata/caddy-tls:/data
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/caddy-tls
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

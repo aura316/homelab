@@ -1,0 +1,13 @@
+[Unit]
+Description=Public HTTPS port, handed to caddy-tls
+
+[Socket]
+# Due to caddy-tls being a rootless container, the IP addresses of whoever connects are "virtualized" by podman's network driver (pasta)
+# This breaks some functionality with anubis that never gets to see the IPs of whoever is completing the challenge
+# To solve it I'm opening a systemd socket and publishing this port on the caddy-tls container
+# https://github.com/podman-container-tools/podman/blob/main/docs/tutorials/performance.md#network-performance-for-rootless-podman
+# https://github.com/eriksjolund/podman-caddy-socket-activation/tree/main#support-for-socket-activation-in-caddy
+ListenStream=[::]:8443
+
+[Install]
+WantedBy=sockets.target

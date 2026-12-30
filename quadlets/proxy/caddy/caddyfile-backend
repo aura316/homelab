@@ -2,13 +2,8 @@
 	auto_https disable_redirects
 }
 
-public.auraden.xyz {
-	tls {
-		issuer acme {
-			disable_http_challenge
-		}
-	}
-
+# If Anubis deems the traffic good, it's sent here
+:80 {
 	root /srv
 	file_server {
 		browse

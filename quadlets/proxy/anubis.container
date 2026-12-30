@@ -1,0 +1,30 @@
+[Unit]
+Description=Bot condom
+
+[Container]
+Image=ghcr.io/techarohq/anubis:latest
+ContainerName=anubis
+AutoUpdate=registry
+Timezone=local
+UserNS=keep-id
+
+Network=proxy.network
+
+Volume=%h/appdata/anubis/key:/key:ro
+Volume=./anubis/policy.yaml:/policy.yaml:ro
+
+# https://anubis.techaro.lol/docs/admin/installation/#environment-variables
+Environment=BIND=:8923
+Environment=TARGET=http://caddy-backend:80
+Environment=SERVE_ROBOTS_TXT=true
+Environment=ED25519_PRIVATE_KEY_HEX_FILE=/key
+Environment=POLICY_FNAME=/policy.yaml
+
+[Service]
+ExecStartPre=/usr/bin/mkdir -p %h/appdata/anubis
+ExecStartPre=/bin/sh -c 'ls %h/appdata/anubis/key || (umask 077 && openssl rand -hex 32 > %h/appdata/anubis/key)'
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target
